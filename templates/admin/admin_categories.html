@@ -1,0 +1,153 @@
+{% extends "admin/admin_base.html" %}
+
+
+{% block title %}
+Categories - Admin
+{% endblock %}
+
+
+{% block page_title %}
+Categories
+{% endblock %}
+
+
+{% block content %}
+
+<section class="admin-categories">
+
+
+    <!-- Page Header -->
+
+    <div class="admin-page-header">
+
+        <div>
+
+            <p class="section-subtitle">
+                Management
+            </p>
+
+            <p class="admin-page-description">
+                Organize your products into categories.
+            </p>
+
+        </div>
+
+
+        <a
+            href="{{ url_for('add_category') }}"
+            class="btn primary-btn"
+        >
+            + Add Category
+        </a>
+
+    </div>
+
+
+    <!-- Categories -->
+
+    <div class="categories-list">
+
+        {% for category in categories %}
+
+            <div class="category-card">
+
+
+                <!-- Category Information -->
+
+                <div class="category-info">
+
+                    <h2>
+                        {{ category["name"] }}
+                    </h2>
+
+                    <span class="category-product-count">
+
+                        {% if category["product_count"] == 0 %}
+
+                            No products
+
+                        {% elif category["product_count"] == 1 %}
+
+                            1 product
+
+                        {% else %}
+
+                            {{ category["product_count"] }} products
+
+                        {% endif %}
+
+                    </span>
+
+                </div>
+
+
+                <!-- Actions -->
+
+                <div class="category-actions">
+
+                    <a
+                        href="{{ url_for(
+                            'edit_category',
+                            category_id=category['id']
+                        ) }}"
+                        class="edit-btn"
+                    >
+                        Edit
+                    </a>
+
+
+                    <form
+                        action="{{ url_for(
+                            'delete_category_route',
+                            category_id=category['id']
+                        ) }}"
+                        method="POST"
+                    >
+
+                        <button
+                            type="submit"
+                            class="delete-btn"
+                        >
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+        {% else %}
+
+
+            <!-- Empty State -->
+
+            <div class="empty-categories">
+
+                <h2>
+                    No categories yet
+                </h2>
+
+                <p>
+                    Create your first category to organize your products.
+                </p>
+
+                <a
+                    href="{{ url_for('add_category') }}"
+                    class="btn primary-btn"
+                >
+                    + Add Category
+                </a>
+
+            </div>
+
+
+        {% endfor %}
+
+    </div>
+
+
+</section>
+
+{% endblock %}

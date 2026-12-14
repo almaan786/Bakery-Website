@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Admin Panel{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+    <div class="admin-layout">
+
+
+        <!-- Sidebar -->
+
+        <aside class="admin-sidebar" id="adminSidebar">
+
+            <div class="admin-logo">
+
+                <h2>Sweet Crumbs</h2>
+
+                <p>Admin Panel</p>
+
+            </div>
+
+
+            <nav class="admin-nav">
+
+                <a href="{{ url_for('admin_dashboard') }}"
+                   class="{% if request.endpoint == 'admin_dashboard' %}active{% endif %}">
+                   Dashboard
+                </a>
+
+                <a href="{{ url_for('admin_products') }}"
+                    class="{% if request.endpoint == 'admin_products' %}active{% endif %}">
+                    Products
+                </a>
+
+                <a href="{{ url_for('admin_categories') }}"
+                    class="{% if request.endpoint == 'admin_categories' %}active{% endif %}">
+                    Categories
+                </a>
+
+                <a href="{{ url_for('admin_orders') }}"
+                    class="{% if request.endpoint == 'admin_orders' %}active{% endif %}">
+                    Orders
+                </a>
+
+            </nav>
+
+
+            <div class="admin-sidebar-bottom">
+
+                <a href="{{ url_for('home') }}">
+                    View Website
+                </a>
+
+                <a href="{{ url_for('admin_logout') }}">
+                    Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Dark overlay for mobile -->
+
+        <div class="admin-overlay" id="adminOverlay"></div>
+
+
+        <!-- Main content -->
+
+        <main class="admin-main">
+
+            <header class="admin-topbar">
+
+                <button class="admin-menu-button" id="adminMenuButton">
+
+                         ☰
+
+                </button>
+
+                <h1>
+
+                    {% block page_title %}
+
+                        Admin Panel
+
+                    {% endblock %}
+
+               </h1>
+
+           </header>
+
+
+            <section class="admin-content">
+
+                {% block content %}{% endblock %}
+
+            </section>
+
+        </main>
+
+
+    </div>
+
+
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+
+
+</body>
+
+</html>

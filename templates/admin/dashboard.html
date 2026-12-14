@@ -1,0 +1,113 @@
+{% extends "admin/admin_base.html" %}
+
+
+{% block title %}
+Admin Dashboard
+{% endblock %}
+
+
+{% block page_title %}
+Dashboard
+{% endblock %}
+
+
+{% block content %}
+
+<section class="admin-dashboard">
+
+    <p class="dashboard-welcome">
+        Welcome to the Cake House management system.
+    </p>
+
+
+    <!-- Statistics -->
+
+    <div class="dashboard-stats">
+
+        <div class="stat-card">
+            <h3>Total Products</h3>
+            <p>{{ total_products }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Orders</h3>
+            <p>{{ total_orders }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending Orders</h3>
+            <p>{{ pending_orders }}</p>
+        </div>
+
+    </div>
+
+
+    <!-- Recent Orders -->
+
+    <div class="recent-orders">
+
+        <div class="section-heading">
+
+            <h2>Recent Orders</h2>
+
+            <a href="{{ url_for('admin_orders') }}">
+                View All
+            </a>
+
+        </div>
+
+
+        <div class="orders-table-wrapper">
+
+            <table class="orders-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Order</th>
+                        <th>Customer</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for order in recent_orders %}
+
+                    <tr>
+                        <td>#{{ order["id"] }}</td>
+
+                        <td>{{ order["customer_name"] }}</td>
+
+                        <td>₹{{ order["total_price"] }}</td>
+
+                        <td>
+                            <span class="order-status {{ order['status']|lower }}">
+                               {{ order["status"] }}
+                           </span>
+                        </td>
+                  </tr>
+
+                     {% else %}
+
+                  <tr>
+                      <td colspan="4">No orders have been placed yet.</td>
+                 </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,173 @@
+
+{% extends "base.html" %}
+
+{% block title %}Cake House Bakery | Fresh Cakes, Pastries & Cookies{% endblock %}
+
+{% block meta_description %}Discover freshly baked cakes, pastries, breads and cookies at Cake House Bakery in Bhubaneswar, Odisha. Browse our treats and place your order today.{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <p class="hero-subtitle">Freshly Baked • Made With Love</p>
+
+        <h1>Delicious Moments<br>Start With Us.</h1>
+
+        <p class="hero-text">
+            Fresh cakes, pastries, breads and cookies baked every day
+            with quality ingredients and a whole lot of love.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('products') }}" class="btn primary-btn">
+                Explore Our Bakery
+            </a>
+
+            <a href="{{ url_for('order') }}" class="btn secondary-btn">
+                Place an Order
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <img
+            src="{{ url_for('static', filename='images/hero-cake.jpg') }}"
+            alt="Freshly baked cake"
+        >
+    </div>
+</section>
+
+
+<!-- Featured Products -->
+<section class="featured">
+    <div class="section-heading">
+        <p class="section-subtitle">Our Favorites</p>
+
+        <h2>Fresh From The Oven</h2>
+
+        <p>
+            Treat yourself to some of our most-loved bakery creations.
+        </p>
+    </div>
+
+    <div class="product-grid">
+
+        <article class="product-card">
+            <img
+                src="{{ url_for('static', filename='images/chocolate-cake.jpg') }}"
+                alt="Chocolate cake with creamy chocolate frosting"
+                loading="lazy"
+            >
+
+            <div class="product-info">
+                <h3>Chocolate Cake</h3>
+
+                <p>
+                    Rich, moist chocolate cake topped with creamy chocolate
+                    frosting.
+                </p>
+
+                <span class="price">₹450</span>
+            </div>
+        </article>
+
+        <article class="product-card">
+            <img
+                src="{{ url_for('static', filename='images/croissant.jpg') }}"
+                alt="Golden, flaky butter croissant"
+                loading="lazy"
+            >
+
+            <div class="product-info">
+                <h3>Butter Croissant</h3>
+
+                <p>
+                    Golden, flaky and buttery croissants baked fresh every
+                    morning.
+                </p>
+
+                <span class="price">₹90</span>
+            </div>
+        </article>
+
+        <article class="product-card">
+            <img
+                src="{{ url_for('static', filename='images/cookies.jpg') }}"
+                alt="Chocolate chip cookies"
+                loading="lazy"
+            >
+
+            <div class="product-info">
+                <h3>Chocolate Chip Cookies</h3>
+
+                <p>
+                    Soft, delicious cookies packed with chocolate chips.
+                </p>
+
+                <span class="price">₹180</span>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="section-button">
+        <a href="{{ url_for('products') }}" class="btn primary-btn">
+            View All Products
+        </a>
+    </div>
+</section>
+
+
+<!-- About Section -->
+<section class="about">
+    <div class="about-image">
+        <img
+            src="{{ url_for('static', filename='images/bakery.jpg') }}"
+            alt="Inside Cake House Bakery"
+            loading="lazy"
+        >
+    </div>
+
+    <div class="about-content">
+        <p class="section-subtitle">Our Story</p>
+
+        <h2>Baked Fresh.<br>Made With Love.</h2>
+
+        <p>
+            At Cake House, we believe that great food brings people
+            together. That's why every cake, pastry and loaf is prepared
+            with carefully selected ingredients and baked fresh for you.
+        </p>
+
+        <p>
+            Whether you're celebrating a special occasion or simply
+            craving something sweet, we're here to make your day a little
+            more delicious.
+        </p>
+
+        <a href="{{ url_for('products') }}" class="text-link">
+            Discover our treats →
+        </a>
+    </div>
+</section>
+
+
+<!-- Call To Action -->
+<section class="cta">
+    <div class="cta-content">
+        <p class="section-subtitle">Ready For Something Delicious?</p>
+
+        <h2>Your Next Favorite Treat<br>Is Waiting For You.</h2>
+
+        <p>
+            Browse our freshly baked selection and place your order today.
+        </p>
+
+        <a href="{{ url_for('order') }}" class="btn primary-btn">
+            Order Now
+        </a>
+    </div>
+</section>
+
+{% endblock %}

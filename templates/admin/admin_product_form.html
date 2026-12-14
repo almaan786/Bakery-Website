@@ -1,0 +1,234 @@
+{% extends "admin/admin_base.html" %}
+
+{% block title %}
+{% if product %}
+Edit Product - Admin
+{% else %}
+Add Product - Admin
+{% endif %}
+{% endblock %}
+
+{% block page_title %}
+{% if product %}
+Edit Product
+{% else %}
+Add Product
+{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<section class="admin-product-form"><!-- Page Description -->
+<div class="admin-page-header">
+
+    <div>
+
+        <p class="section-subtitle">
+            Management
+        </p>
+
+        <p class="admin-page-description">
+            {% if product %}
+                Update the details of this product.
+            {% else %}
+                Add a new product to your bakery.
+            {% endif %}
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- Product Form -->
+<form method="POST" class="product-form">
+
+    <!-- Product Name -->
+    <div class="form-group">
+
+        <label for="name">
+            Product Name
+        </label>
+
+        <input
+            type="text"
+            id="name"
+            name="name"
+            required
+            value="{{ product['name'] if product else '' }}"
+        >
+
+    </div>
+
+
+    <!-- Category -->
+    <div class="form-group">
+
+        <label for="category_id">
+            Category
+        </label>
+
+        <select
+            id="category_id"
+            name="category_id"
+            required
+        >
+
+            <option value="">
+                Select Category
+            </option>
+
+            {% for category in categories %}
+
+                <option
+                    value="{{ category['id'] }}"
+                    {% if product and product['category_id'] == category['id'] %}
+                        selected
+                    {% endif %}
+                >
+                    {{ category['name'] }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+
+    <!-- Price -->
+    <div class="form-group">
+
+        <label for="price">
+            Price (₹)
+        </label>
+
+        <input
+            type="number"
+            id="price"
+            name="price"
+            min="0.01"
+            step="0.01"
+            required
+            value="{{ product['price'] if product else '' }}"
+        >
+
+    </div>
+
+
+    <!-- Price Unit -->
+    <div class="form-group">
+
+        <label for="price_unit">
+            Price Unit
+        </label>
+
+        <select
+            id="price_unit"
+            name="price_unit"
+            required
+        >
+
+            <option
+                value="piece"
+                {% if product and product['price_unit'] == 'piece' %}
+                    selected
+                {% endif %}
+            >
+                Piece
+            </option>
+
+            <option
+                value="pound"
+                {% if product and product['price_unit'] == 'pound' %}
+                    selected
+                {% endif %}
+            >
+                Pound
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <!-- Description -->
+    <div class="form-group">
+
+        <label for="description">
+            Description
+        </label>
+
+        <textarea
+            id="description"
+            name="description"
+            rows="4"
+        >{{ product['description'] if product else '' }}</textarea>
+
+    </div>
+
+
+    <!-- Image -->
+    <div class="form-group">
+
+        <label for="image">
+            Image Filename
+        </label>
+
+        <input
+            type="text"
+            id="image"
+            name="image"
+            placeholder="example.jpg"
+            value="{{ product['image'] if product else '' }}"
+        >
+
+        <p class="form-help">
+            Enter the image filename from your static/images folder.
+        </p>
+
+    </div>
+
+
+    <!-- Availability -->
+    <label class="checkbox-label">
+
+        <input
+            type="checkbox"
+            name="available"
+            {% if not product or product['available'] %}
+                checked
+            {% endif %}
+        >
+
+        Available for customers
+
+    </label>
+
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+
+        <a
+            href="{{ url_for('admin_products') }}"
+            class="edit-btn"
+        >
+            Cancel
+        </a>
+
+        <button
+            type="submit"
+            class="btn primary-btn"
+        >
+            {% if product %}
+                Save Changes
+            {% else %}
+                Add Product
+            {% endif %}
+        </button>
+
+    </div>
+
+</form>
+
+</section>{% endblock %}

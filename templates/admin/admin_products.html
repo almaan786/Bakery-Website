@@ -1,0 +1,280 @@
+{% extends "admin/admin_base.html" %}
+
+{% block title %}
+Products - Admin
+{% endblock %}
+
+{% block page_title %}
+Products
+{% endblock %}
+
+{% block content %}
+
+<section class="admin-products">
+
+<!-- Page Header -->
+
+<div class="admin-page-header">
+
+    <div>
+
+        <p class="section-subtitle">
+            Management
+        </p>
+
+        <p class="admin-page-description">
+            Manage the products available in your bakery.
+        </p>
+
+    </div>
+
+    <a
+        href="{{ url_for('add_product') }}"
+        class="btn primary-btn"
+    >
+        + Add Product
+    </a>
+
+</div>
+
+
+<!-- Product Controls -->
+<div class="product-controls">
+
+    <form method="GET">
+
+        <!-- Search -->
+        <input
+            type="text"
+            name="search"
+            placeholder="Search products..."
+            value="{{ request.args.get('search', '') }}"
+        >
+
+
+        <!-- Category Filter -->
+        <select name="category_id">
+
+            <option value="">
+                All Categories
+            </option>
+
+            {% for category in categories %}
+
+                <option
+                    value="{{ category['id'] }}"
+                    {% if request.args.get('category_id') == category['id']|string %}
+                        selected
+                    {% endif %}
+                >
+                    {{ category['name'] }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <!-- Sorting -->
+        <select name="sort">
+
+            <option
+                value="newest"
+                {% if request.args.get('sort', 'newest') == 'newest' %}
+                    selected
+                {% endif %}
+            >
+                Newest First
+            </option>
+
+            <option
+                value="oldest"
+                {% if request.args.get('sort') == 'oldest' %}
+                    selected
+                {% endif %}
+            >
+                Oldest First
+            </option>
+
+            <option
+                value="name_asc"
+                {% if request.args.get('sort') == 'name_asc' %}
+                    selected
+                {% endif %}
+            >
+                Name: A → Z
+            </option>
+
+            <option
+                value="name_desc"
+                {% if request.args.get('sort') == 'name_desc' %}
+                    selected
+                {% endif %}
+            >
+                Name: Z → A
+            </option>
+
+            <option
+                value="price_low"
+                {% if request.args.get('sort') == 'price_low' %}
+                    selected
+                {% endif %}
+            >
+                Price: Low → High
+            </option>
+
+            <option
+                value="price_high"
+                {% if request.args.get('sort') == 'price_high' %}
+                    selected
+                {% endif %}
+            >
+                Price: High → Low
+            </option>
+
+        </select>
+
+
+        <button
+            type="submit"
+            class="btn primary-btn"
+        >
+            Apply
+        </button>
+
+    </form>
+
+</div>
+
+
+<!-- Products -->
+<div class="admin-product-grid">
+
+    {% for product in products %}
+
+        <div class="admin-product-card">
+
+            <!-- Product Image -->
+            <div class="admin-product-image">
+
+                {% if product["image"] %}
+
+                    <img
+                        src="{{ url_for(
+                            'static',
+                            filename='images/' + product['image']
+                        ) }}"
+                        alt="{{ product['name'] }}"
+                    >
+
+                {% else %}
+
+                    <span>
+                        No Image
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Product Information -->
+            <div class="admin-product-info">
+
+                <h2>
+                    {{ product["name"] }}
+                </h2>
+
+                <p class="product-category">
+                    {{ product["category_name"] }}
+                </p>
+
+                <p class="product-price">
+
+                    ₹{{ product["price"] }}
+
+                    {% if product["price_unit"] == "pound" %}
+                        / pound
+                    {% else %}
+                        / piece
+                    {% endif %}
+
+                </p>
+
+
+                <!-- Availability -->
+                {% if product["available"] %}
+
+                    <span class="product-status available">
+                        Available
+                    </span>
+
+                {% else %}
+
+                    <span class="product-status unavailable">
+                        Unavailable
+                    </span>
+
+                {% endif %}
+
+
+                <!-- Actions -->
+
+                <div class="product-actions">
+
+                    <form
+                        action="{{ url_for('toggle_product_featured', product_id=product['id']) }}"
+                        method="POST"
+                    >
+                        {% if product["featured"] %}
+                            <button type="submit" class="featured-btn">
+                                Remove from Featured
+                            </button>
+                        {% else %}
+                            <button type="submit" class="featured-btn">
+                                Feature on Homepage
+                            </button>
+                        {% endif %}
+                    </form>
+
+                    <a href="{{ url_for('edit_product', product_id=product['id']) }}" class="edit-btn">
+                        Edit
+                    </a>
+
+                    <form action="{{ url_for('delete_product_route', product_id=product['id']) }}" method="POST">
+                        <button type="submit" class="delete-btn">Delete</button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <!-- Empty State -->
+        <div class="empty-products">
+
+            <h2>
+                No products found
+            </h2>
+
+            <p>
+                There are no products matching your search or filter.
+            </p>
+
+            <a
+                href="{{ url_for('add_product') }}"
+                class="btn primary-btn"
+            >
+                + Add Product
+            </a>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+</section>{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "admin/admin_base.html" %}
+
+{% block title %}
+
+{% if category %}
+Edit Category - Admin
+{% else %}
+Add Category - Admin
+{% endif %}
+
+{% endblock %}
+
+{% block page_title %}
+
+{% if category %}
+Edit Category
+{% else %}
+Add Category
+{% endif %}
+
+{% endblock %}
+
+{% block content %}
+
+<section class="admin-category-form"><!-- Page Header -->
+<div class="admin-page-header">
+
+    <div>
+
+        <p class="section-subtitle">
+            Management
+        </p>
+
+        <p class="admin-page-description">
+            {% if category %}
+                Update the category name.
+            {% else %}
+                Create a new category for your products.
+            {% endif %}
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- Category Form -->
+<form
+    method="POST"
+    class="category-form"
+>
+
+    <!-- Category Name -->
+    <div class="form-group">
+
+        <label for="name">
+            Category Name
+        </label>
+
+        <input
+            type="text"
+            id="name"
+            name="name"
+            required
+            value="{{ category['name'] if category else '' }}"
+        >
+
+    </div>
+
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+
+        <a
+            href="{{ url_for('admin_categories') }}"
+            class="edit-btn"
+        >
+            Cancel
+        </a>
+
+        <button
+            type="submit"
+            class="btn primary-btn"
+        >
+
+            {% if category %}
+                Save Changes
+            {% else %}
+                Add Category
+            {% endif %}
+
+        </button>
+
+    </div>
+
+</form>
+
+</section>{% endblock %}

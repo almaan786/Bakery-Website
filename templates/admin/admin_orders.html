@@ -1,0 +1,320 @@
+{% extends "admin/admin_base.html" %}
+
+
+{% block title %}
+Orders - Admin
+{% endblock %}
+
+
+{% block page_title %}
+Orders
+{% endblock %}
+
+
+{% block content %}
+
+<section class="admin-orders">
+
+
+    <!-- Search -->
+
+    <div class="orders-search">
+
+        <form
+            action="{{ url_for('admin_orders') }}"
+            method="GET"
+        >
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by name or phone"
+                value="{{ search or '' }}"
+            >
+
+
+            {% if selected_status %}
+
+                <input
+                    type="hidden"
+                    name="status"
+                    value="{{ selected_status }}"
+                >
+
+            {% endif %}
+
+
+            <button type="submit">
+                Search
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- Status Filters -->
+
+    <div class="order-filters">
+
+        <a
+            href="{{ url_for('admin_orders') }}"
+            class="{% if not selected_status %}active{% endif %}"
+        >
+            All
+        </a>
+
+
+        <a
+            href="{{ url_for('admin_orders', status='Pending') }}"
+            class="{% if selected_status == 'Pending' %}active{% endif %}"
+        >
+            Pending
+        </a>
+
+
+        <a
+            href="{{ url_for('admin_orders', status='Confirmed') }}"
+            class="{% if selected_status == 'Confirmed' %}active{% endif %}"
+        >
+            Confirmed
+        </a>
+
+
+        <a
+            href="{{ url_for('admin_orders', status='Preparing') }}"
+            class="{% if selected_status == 'Preparing' %}active{% endif %}"
+        >
+            Preparing
+        </a>
+
+
+        <a
+            href="{{ url_for('admin_orders', status='Ready') }}"
+            class="{% if selected_status == 'Ready' %}active{% endif %}"
+        >
+            Ready
+        </a>
+
+
+        <a
+            href="{{ url_for('admin_orders', status='Completed') }}"
+            class="{% if selected_status == 'Completed' %}active{% endif %}"
+        >
+            Completed
+        </a>
+
+
+        <a
+            href="{{ url_for('admin_orders', status='Cancelled') }}"
+            class="{% if selected_status == 'Cancelled' %}active{% endif %}"
+        >
+            Cancelled
+        </a>
+
+    </div>
+
+
+    <!-- Orders List -->
+
+    <div class="orders-list">
+
+        {% for order in orders %}
+
+            <div class="order-card">
+
+
+                <!-- Order Header -->
+
+                <div class="order-card-header">
+
+                    <h2>
+                        Order #{{ order["id"] }}
+                    </h2>
+
+
+                    <span class="order-status-badge {{ order['status']|lower }}">
+                        {{ order["status"] }}
+                    </span>
+
+                </div>
+
+
+                <!-- Order Information -->
+
+                <div class="order-details">
+
+                    <p>
+                        <strong>Customer:</strong>
+                        {{ order["customer_name"] }}
+                    </p>
+
+
+                    <p>
+                        <strong>Phone:</strong>
+                        {{ order["phone"] }}
+                    </p>
+
+
+                    <p>
+                        <strong>Product:</strong>
+                        {{ order["product_name"] }}
+                    </p>
+
+
+                    <p>
+                        <strong>Quantity:</strong>
+                        {{ order["quantity"] }}
+                    </p>
+
+
+                    <p>
+                        <strong>Total:</strong>
+                        ₹{{ order["total_price"] }}
+                    </p>
+
+
+                    <p>
+                        <strong>Delivery:</strong>
+                        {{ order["delivery_method"] }}
+                    </p>
+
+
+                    {% if order["delivery_method"] == "Delivery" %}
+
+                        <p>
+                            <strong>Address:</strong>
+                            {{ order["address"] }}
+                        </p>
+
+                    {% endif %}
+
+
+                    {% if order["note"] %}
+
+                        <p>
+                            <strong>Note:</strong>
+                            {{ order["note"] }}
+                        </p>
+
+                    {% endif %}
+
+
+                    <p>
+                        <strong>Ordered:</strong>
+                        {{ order["created_at"] }}
+                    </p>
+
+                </div>
+
+
+                <!-- Change Status -->
+
+                <div class="order-status-update">
+
+                    <form
+                        action="{{ url_for(
+                            'update_order_status_route',
+                            order_id=order['id']
+                        ) }}"
+                        method="POST"
+                    >
+
+                        <label for="status-{{ order['id'] }}">
+                            Change Status
+                        </label>
+
+
+                        <select
+                            id="status-{{ order['id'] }}"
+                            name="status"
+                        >
+
+                            <option
+                                value="Pending"
+                                {% if order["status"] == "Pending" %}selected{% endif %}
+                            >
+                                Pending
+                            </option>
+
+
+                            <option
+                                value="Confirmed"
+                                {% if order["status"] == "Confirmed" %}selected{% endif %}
+                            >
+                                Confirmed
+                            </option>
+
+
+                            <option
+                                value="Preparing"
+                                {% if order["status"] == "Preparing" %}selected{% endif %}
+                            >
+                                Preparing
+                            </option>
+
+
+                            <option
+                                value="Ready"
+                                {% if order["status"] == "Ready" %}selected{% endif %}
+                            >
+                                Ready
+                            </option>
+
+
+                            <option
+                                value="Completed"
+                                {% if order["status"] == "Completed" %}selected{% endif %}
+                            >
+                                Completed
+                            </option>
+
+
+                            <option
+                                value="Cancelled"
+                                {% if order["status"] == "Cancelled" %}selected{% endif %}
+                            >
+                                Cancelled
+                            </option>
+
+                        </select>
+
+
+                        <button type="submit">
+                            Update Status
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+            </div>
+
+
+        {% else %}
+
+
+            <!-- Empty State -->
+
+            <div class="empty-orders">
+
+                <h2>
+                    No orders yet
+                </h2>
+
+                <p>
+                    Orders placed by customers will appear here.
+                </p>
+
+            </div>
+
+
+        {% endfor %}
+
+    </div>
+
+
+</section>
+
+{% endblock %}

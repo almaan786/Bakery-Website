@@ -1,0 +1,104 @@
+
+{% extends "base.html" %}
+
+{% block title %}Our Products | Cake House Bakery{% endblock %}
+
+{% block meta_description %}Explore cakes, pastries, breads and other freshly prepared treats at Cake House Bakery in Bhubaneswar, Odisha. Browse our products by category.{% endblock %}
+
+{% block content %}
+
+<section class="products-page">
+
+    <!-- Page Heading -->
+    <div class="section-heading">
+        <p class="section-subtitle">Our Bakery</p>
+
+        <h1>Explore Our Products</h1>
+
+        <p>
+            Discover our freshly prepared products and delicious treats.
+        </p>
+    </div>
+
+
+    <!-- Category Filters -->
+    <nav class="categories" aria-label="Filter products by category">
+
+        <a
+            href="{{ url_for('products') }}"
+            class="category {% if not request.args.get('category_id') %}active{% endif %}"
+            {% if not request.args.get('category_id') %}aria-current="page"{% endif %}
+        >
+            All
+        </a>
+
+        {% for category in categories %}
+            <a
+                href="{{ url_for('products', category_id=category['id']) }}"
+                class="category {% if request.args.get('category_id') == category['id']|string %}active{% endif %}"
+                {% if request.args.get('category_id') == category['id']|string %}aria-current="page"{% endif %}
+            >
+                {{ category["name"] }}
+            </a>
+        {% endfor %}
+
+    </nav>
+
+
+    <!-- Product List -->
+    <div class="product-grid">
+
+        {% for product in products %}
+
+            <article class="product-card">
+
+                {% if product["image"] %}
+                    <img
+                        src="{{ url_for('static', filename='images/' + product['image']) }}"
+                        alt="{{ product['name'] }}"
+                        loading="lazy"
+                    >
+                {% endif %}
+
+                <div class="product-info">
+
+                    <p class="product-card-category">
+                        {{ product["category_name"] }}
+                    </p>
+
+                    <h2>{{ product["name"] }}</h2>
+
+                    {% if product["description"] %}
+                        <p>{{ product["description"] }}</p>
+                    {% endif %}
+
+                    <p class="price">
+                        ₹{{ product["price"] }}
+                        {% if product["price_unit"] == "pound" %}
+                            / pound
+                        {% else %}
+                            / piece
+                        {% endif %}
+                    </p>
+
+                </div>
+
+            </article>
+
+        {% else %}
+
+            <div class="empty-products">
+                <h2>No products available</h2>
+
+                <p>
+                    Check back soon for our delicious products.
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

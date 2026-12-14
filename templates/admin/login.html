@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cake House  - Login</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+<body>
+
+    <div class="admin-login-card">
+
+        <div class="admin-login-heading">
+
+            <h1>Sweet Crumbs</h1>
+
+            <p>Admin Panel</p>
+
+        </div>
+
+<section class="admin-login-page"><div class="admin-login-card">
+
+
+    <div class="admin-login-intro">
+
+        <h2>Welcome Back</h2>
+
+        <p>Log in to manage your bakery.</p>
+
+    </div>
+
+    <form method="POST" class="admin-login-form">
+
+        <div class="form-group">
+
+            <label for="username">
+                Username
+            </label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter your username"
+                autocomplete="username"
+                required
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="password">
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+
+        </div>
+
+        <button type="submit" class="btn primary-btn">
+            Login
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('home') }}" class="login-back-link">
+        ← Back to Website
+    </a>
+
+</div>
+
+</section>
+
+</body>
+
+</html>

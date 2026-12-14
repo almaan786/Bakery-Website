@@ -1,0 +1,147 @@
+
+{% extends "base.html" %}
+
+{% block title %}Place an Order | Cake House Bakery{% endblock %}
+
+{% block meta_description %}Order freshly baked cakes and treats from Cake House Bakery. Choose your product, quantity, and delivery or pickup option.{% endblock %}
+
+{% block content %}
+
+<section class="order-page">
+
+    <div class="section-heading">
+        <p class="section-subtitle">Order Online</p>
+
+        <h1>Place Your Order</h1>
+
+        <p>
+            Fill in the details below to order your favourite treats.
+        </p>
+    </div>
+
+    <form
+        action="{{ url_for('order') }}"
+        method="POST"
+        class="order-form"
+    >
+
+        <div class="form-group">
+            <label for="customer_name">Your Name</label>
+
+            <input
+                type="text"
+                id="customer_name"
+                name="customer_name"
+                autocomplete="name"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                autocomplete="tel"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="product_id">Select Product</label>
+
+            <select
+                id="product_id"
+                name="product_id"
+                required
+            >
+                <option value="">Choose a product</option>
+
+                {% for product in products %}
+                    <option value="{{ product['id'] }}">
+                        {{ product['name'] }} - ₹{{ product['price'] }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="quantity">Quantity</label>
+
+            <input
+                type="number"
+                id="quantity"
+                name="quantity"
+                min="1"
+                value="1"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="delivery_method">Delivery Method</label>
+
+            <select
+                id="delivery_method"
+                name="delivery_method"
+                required
+            >
+                <option value="">Choose an option</option>
+                <option value="Delivery">Delivery</option>
+                <option value="Pickup">Pickup</option>
+            </select>
+        </div>
+
+        <div class="form-group" id="address-group">
+            <label for="address">Delivery Address</label>
+
+            <textarea
+                id="address"
+                name="address"
+                rows="4"
+                autocomplete="street-address"
+            ></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="note">Additional Note (Optional)</label>
+
+            <textarea
+                id="note"
+                name="note"
+                rows="3"
+            ></textarea>
+        </div>
+
+        <button type="submit" class="primary-btn">
+            Place Order
+        </button>
+
+    </form>
+
+</section>
+
+<script>
+    const deliveryMethod = document.getElementById("delivery_method");
+    const addressGroup = document.getElementById("address-group");
+    const address = document.getElementById("address");
+
+    function updateAddressField() {
+        const needsDelivery = deliveryMethod.value === "Delivery";
+
+        addressGroup.style.display = needsDelivery ? "block" : "none";
+        address.required = needsDelivery;
+
+        if (!needsDelivery) {
+            address.value = "";
+        }
+    }
+
+    deliveryMethod.addEventListener("change", updateAddressField);
+
+    updateAddressField();
+</script>
+
+{% endblock %}
